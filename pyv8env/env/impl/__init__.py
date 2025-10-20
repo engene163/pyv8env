@@ -1,4 +1,6 @@
 
+from .interfaces import *
+
 # error
 from .error import *
 from .window_properties import WindowProperties
