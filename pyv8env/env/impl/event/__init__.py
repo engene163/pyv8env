@@ -20,6 +20,17 @@ from .rtc_peer_connection_ice_event import RTCPeerConnectionIceEvent
 
 from .media_key_message_event import MediaKeyMessageEvent
 
+# Auto-populate remaining event classes from interfaces so they are available under env.impl.event
+try:
+    from .. import interfaces as _interfaces
+    _glob = globals()
+    for _name in dir(_interfaces):
+        if _name.endswith("Event") and _name not in _glob:
+            _glob[_name] = getattr(_interfaces, _name)
+    del _interfaces, _glob, _name
+except Exception:
+    # Fallback gracefully if interfaces module isn't available for some reason
+    pass
 
 Event_Mapper = {
     'TouchEvent': TouchEvent,
