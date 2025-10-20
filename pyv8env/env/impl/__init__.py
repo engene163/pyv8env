@@ -3,6 +3,7 @@
 from .error import *
 from .window_properties import WindowProperties
 from .chrome_impl import chrome as v8chrome
+from .interfaces import *
 
 # # plugins
 # from .plugins.mime_type_array import MimeTypeArray
